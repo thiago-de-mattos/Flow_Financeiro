@@ -284,7 +284,6 @@
 .fase-vidas .fase-coracao.sem-vida {
     color: #87938c;
 }
-
 /* Feedback de resposta correta */
 #feedback-resposta.feedback-acerto {
     border-left-color: #237344;
@@ -299,7 +298,7 @@
     color: #842029;
 }
 
-/* Alternativa selecionada quando a resposta está errada */
+/* Alternativa selecionada incorreta */
 #campos-resposta:disabled .fase-opcao:has(input:checked) {
     border-color: #dc3545;
     background: #fce8e8;
@@ -307,6 +306,21 @@
     color: #842029;
 }
 
-#campos-resposta:disabled .fase-opcao:has(input:checked) input {
-    accent-color: #dc3545;
+/* Alternativa selecionada correta */
+#campos-resposta:disabled.resposta-correta .fase-opcao:has(input:checked) {
+    border-color: #237344;
+    background: #e9f6ed;
+    box-shadow: inset 0 0 0 1px #237344;
+    color: #194d2e;
+}
+
+/* Estado de fim de jogo */
+#feedback-resposta.feedback-fim {
+    border-left-color: #b42332;
+    background: #fce8e8;
+    color: #842029;
+}
+
+#feedback-resposta.feedback-fim h3 {
+    color: #b42332;
 }
