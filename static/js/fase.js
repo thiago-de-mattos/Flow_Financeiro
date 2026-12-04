@@ -119,9 +119,17 @@ if (formulario) {
                 resumo.textContent = "A próxima tentativa começa na primeira pergunta.";
                 continuar.textContent = "Recomeçar fase";
 
+                feedback.classList.remove("feedback-acerto");
+                feedback.classList.add("feedback-erro");
+
+                titulo.textContent = "As vidas acabaram!";
+                resumo.textContent = "Sua próxima tentativa começa na primeira pergunta.";
+                continuar.textContent = "Recomeçar fase";
+
             } else if (resultado.acertou) {
                 feedback.classList.remove("feedback-erro");
                 feedback.classList.add("feedback-acerto");
+                campos.classList.add("resposta-correta");
 
                 titulo.textContent = resultado.fase_concluida
                     ? "Fase concluída!"
@@ -150,6 +158,7 @@ if (formulario) {
             } else {
                 feedback.classList.remove("feedback-acerto");
                 feedback.classList.add("feedback-erro");
+                campos.classList.remove("resposta-correta");
 
                 titulo.textContent = "Resposta incorreta";
                 resumo.textContent = `Vidas restantes: ${resultado.vidas}`;
