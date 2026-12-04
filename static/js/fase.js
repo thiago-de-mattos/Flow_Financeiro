@@ -120,6 +120,9 @@ if (formulario) {
                 continuar.textContent = "Recomeçar fase";
 
             } else if (resultado.acertou) {
+                feedback.classList.remove("feedback-erro");
+                feedback.classList.add("feedback-acerto");
+
                 titulo.textContent = resultado.fase_concluida
                     ? "Fase concluída!"
                     : "Resposta correta!";
@@ -145,6 +148,9 @@ if (formulario) {
                 }
 
             } else {
+                feedback.classList.remove("feedback-acerto");
+                feedback.classList.add("feedback-erro");
+
                 titulo.textContent = "Resposta incorreta";
                 resumo.textContent = `Vidas restantes: ${resultado.vidas}`;
                 continuar.textContent = "Tentar novamente";
